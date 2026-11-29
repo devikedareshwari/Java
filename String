@@ -1,18 +1,11 @@
-interface A {
-    void show();
-}
+class Main {
+    public static void main(String[] args) {
+        StringBuilder sb = new StringBuilder("Java");
 
-interface B {
-    void display();
-}
+        sb.insert(4, " Programming");
+        System.out.println(sb);
 
-class C implements A, B {
-
-    public void show() {
-        System.out.println("Show");
-    }
-
-    public void display() {
-        System.out.println("Display");
+        sb.delete(4, 16);
+        System.out.println(sb);
     }
 }
