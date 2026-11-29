@@ -1,13 +1,13 @@
-import java.util.*;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 class Main {
     public static void main(String[] args) {
-        String data = "Java Python C++ JavaScript";
+        double amount = 123456.78;
 
-        StringTokenizer st = new StringTokenizer(data);
+        NumberFormat format =
+            NumberFormat.getCurrencyInstance(Locale.US);
 
-        while (st.hasMoreTokens()) {
-            System.out.println(st.nextToken());
-        }
+        System.out.println(format.format(amount));
     }
 }
