@@ -1,9 +1,16 @@
-import java.util.UUID;
-
 class Main {
     public static void main(String[] args) {
-        UUID id = UUID.randomUUID();
+        long start = System.nanoTime();
 
-        System.out.println(id);
+        long sum = 0;
+
+        for (int i = 1; i <= 100000; i++) {
+            sum += i;
+        }
+
+        long end = System.nanoTime();
+
+        System.out.println("Sum: " + sum);
+        System.out.println("Time: " + (end - start) + " ns");
     }
 }
