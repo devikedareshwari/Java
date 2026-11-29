@@ -1,11 +1,13 @@
+import java.util.*;
+
 class Main {
     public static void main(String[] args) {
-        StringBuilder sb = new StringBuilder("Java");
+        String data = "Java Python C++ JavaScript";
 
-        sb.insert(4, " Programming");
-        System.out.println(sb);
+        StringTokenizer st = new StringTokenizer(data);
 
-        sb.delete(4, 16);
-        System.out.println(sb);
+        while (st.hasMoreTokens()) {
+            System.out.println(st.nextToken());
+        }
     }
 }
