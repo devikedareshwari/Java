@@ -1,20 +1,15 @@
 import java.util.*;
+import java.util.stream.*;
 
 class Main {
     public static void main(String[] args) {
-        BitSet a = new BitSet();
-        BitSet b = new BitSet();
+        List<Integer> numbers =
+            Arrays.asList(1, 2, 3, 4, 5, 6);
 
-        a.set(1);
-        a.set(2);
-        a.set(4);
+        Map<Boolean, List<Integer>> result =
+            numbers.stream()
+                .collect(Collectors.partitioningBy(n -> n % 2 == 0));
 
-        b.set(2);
-        b.set(3);
-        b.set(4);
-
-        a.and(b);
-
-        System.out.println(a);
+        System.out.println(result);
     }
 }
