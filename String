@@ -1,14 +1,20 @@
 import java.util.*;
-import java.util.stream.*;
 
 class Main {
     public static void main(String[] args) {
-        List<String> names =
-            Arrays.asList("Anu", "Ravi", "Kiran");
+        BitSet a = new BitSet();
+        BitSet b = new BitSet();
 
-        String result = names.stream()
-            .collect(Collectors.joining(", "));
+        a.set(1);
+        a.set(2);
+        a.set(4);
 
-        System.out.println(result);
+        b.set(2);
+        b.set(3);
+        b.set(4);
+
+        a.and(b);
+
+        System.out.println(a);
     }
 }
