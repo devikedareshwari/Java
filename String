@@ -1,13 +1,42 @@
-import java.util.*;
+class CircularQueue {
+    int[] arr;
+    int front = 0, rear = -1, size = 0;
+
+    CircularQueue(int capacity) {
+        arr = new int[capacity];
+    }
+
+    void add(int value) {
+        if (size == arr.length) {
+            System.out.println("Queue full");
+            return;
+        }
+
+        rear = (rear + 1) % arr.length;
+        arr[rear] = value;
+        size++;
+    }
+
+    int remove() {
+        if (size == 0) return -1;
+
+        int value = arr[front];
+        front = (front + 1) % arr.length;
+        size--;
+
+        return value;
+    }
+}
 
 class Main {
     public static void main(String[] args) {
-        List<Integer> numbers =
-            Arrays.asList(2, 3, 4, 5);
+        CircularQueue q = new CircularQueue(3);
 
-        int product = numbers.stream()
-            .reduce(1, (a, b) -> a * b);
+        q.add(10);
+        q.add(20);
+        q.add(30);
 
-        System.out.println(product);
+        System.out.println(q.remove());
+        System.out.println(q.remove());
     }
 }
