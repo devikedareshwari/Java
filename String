@@ -1,33 +1,33 @@
 import java.util.*;
 
-class Node {
-    int data;
-    Node left, right;
-
-    Node(int data) {
-        this.data = data;
-    }
-}
-
 class Main {
-    static void levelOrder(Node root) {
-        Queue<Node> q = new ArrayDeque<>();
-        q.add(root);
+    static void mergeSort(int[] arr) {
+        if (arr.length <= 1) return;
 
-        while (!q.isEmpty()) {
-            Node current = q.poll();
-            System.out.print(current.data + " ");
+        int mid = arr.length / 2;
 
-            if (current.left != null) q.add(current.left);
-            if (current.right != null) q.add(current.right);
+        int[] left = Arrays.copyOfRange(arr, 0, mid);
+        int[] right = Arrays.copyOfRange(arr, mid, arr.length);
+
+        mergeSort(left);
+        mergeSort(right);
+
+        int i = 0, j = 0, k = 0;
+
+        while (i < left.length && j < right.length) {
+            arr[k++] = left[i] <= right[j]
+                ? left[i++] : right[j++];
         }
+
+        while (i < left.length) arr[k++] = left[i++];
+        while (j < right.length) arr[k++] = right[j++];
     }
 
     public static void main(String[] args) {
-        Node root = new Node(1);
-        root.left = new Node(2);
-        root.right = new Node(3);
+        int[] arr = {8, 3, 5, 1, 9, 2};
 
-        levelOrder(root);
+        mergeSort(arr);
+
+        System.out.println(Arrays.toString(arr));
     }
 }
