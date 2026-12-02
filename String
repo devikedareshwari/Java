@@ -1,32 +1,35 @@
 import java.util.*;
 
 class Main {
-    static void mergeSort(int[] arr) {
-        if (arr.length <= 1) return;
+    static void quickSort(int[] a, int low, int high) {
+        if (low >= high) return;
 
-        int mid = arr.length / 2;
+        int pivot = a[high];
+        int i = low - 1;
 
-        int[] left = Arrays.copyOfRange(arr, 0, mid);
-        int[] right = Arrays.copyOfRange(arr, mid, arr.length);
-
-        mergeSort(left);
-        mergeSort(right);
-
-        int i = 0, j = 0, k = 0;
-
-        while (i < left.length && j < right.length) {
-            arr[k++] = left[i] <= right[j]
-                ? left[i++] : right[j++];
+        for (int j = low; j < high; j++) {
+            if (a[j] < pivot) {
+                i++;
+                int temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
         }
 
-        while (i < left.length) arr[k++] = left[i++];
-        while (j < right.length) arr[k++] = right[j++];
+        int temp = a[i + 1];
+        a[i + 1] = a[high];
+        a[high] = temp;
+
+        int p = i + 1;
+
+        quickSort(a, low, p - 1);
+        quickSort(a, p + 1, high);
     }
 
     public static void main(String[] args) {
-        int[] arr = {8, 3, 5, 1, 9, 2};
+        int[] arr = {9, 4, 7, 2, 8};
 
-        mergeSort(arr);
+        quickSort(arr, 0, arr.length - 1);
 
         System.out.println(Arrays.toString(arr));
     }
