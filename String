@@ -1,26 +1,23 @@
 class Main {
     public static void main(String[] args) {
-        int[] arr = {2, 3, -2, 4};
+        int[] height = {4, 2, 0, 3, 2, 5};
 
-        int max = arr[0];
-        int min = arr[0];
-        int answer = arr[0];
+        int left = 0, right = height.length - 1;
+        int leftMax = 0, rightMax = 0;
+        int water = 0;
 
-        for (int i = 1; i < arr.length; i++) {
-            int n = arr[i];
-
-            if (n < 0) {
-                int temp = max;
-                max = min;
-                min = temp;
+        while (left < right) {
+            if (height[left] < height[right]) {
+                leftMax = Math.max(leftMax, height[left]);
+                water += leftMax - height[left];
+                left++;
+            } else {
+                rightMax = Math.max(rightMax, height[right]);
+                water += rightMax - height[right];
+                right--;
             }
-
-            max = Math.max(n, max * n);
-            min = Math.min(n, min * n);
-
-            answer = Math.max(answer, max);
         }
 
-        System.out.println(answer);
+        System.out.println(water);
     }
 }
