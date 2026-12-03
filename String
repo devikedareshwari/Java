@@ -1,21 +1,26 @@
-import java.util.*;
-
 class Main {
     public static void main(String[] args) {
-        int[] arr = {16, 17, 4, 3, 5, 2};
+        int[] arr = {2, 3, -2, 4};
 
-        List<Integer> result = new ArrayList<>();
-        int max = Integer.MIN_VALUE;
+        int max = arr[0];
+        int min = arr[0];
+        int answer = arr[0];
 
-        for (int i = arr.length - 1; i >= 0; i--) {
-            if (arr[i] >= max) {
-                result.add(arr[i]);
-                max = arr[i];
+        for (int i = 1; i < arr.length; i++) {
+            int n = arr[i];
+
+            if (n < 0) {
+                int temp = max;
+                max = min;
+                min = temp;
             }
+
+            max = Math.max(n, max * n);
+            min = Math.min(n, min * n);
+
+            answer = Math.max(answer, max);
         }
 
-        Collections.reverse(result);
-
-        System.out.println(result);
+        System.out.println(answer);
     }
 }
