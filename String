@@ -1,24 +1,15 @@
+import java.util.*;
+
 class Main {
     public static void main(String[] args) {
-        int[] marks = {85, 90, 78, 92, 88};
+        Map<String, Integer> stock = new HashMap<>();
 
-        int total = 0;
+        stock.put("Laptop", 10);
+        stock.put("Mouse", 25);
 
-        for (int mark : marks) {
-            total += mark;
-        }
+        stock.merge("Laptop", -2, Integer::sum);
+        stock.merge("Keyboard", 5, Integer::sum);
 
-        double average = total / (double) marks.length;
-
-        String grade;
-
-        if (average >= 90) grade = "A";
-        else if (average >= 75) grade = "B";
-        else if (average >= 60) grade = "C";
-        else grade = "Needs improvement";
-
-        System.out.println("Total: " + total);
-        System.out.println("Average: " + average);
-        System.out.println("Grade: " + grade);
+        System.out.println(stock);
     }
 }
