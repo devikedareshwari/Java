@@ -1,20 +1,24 @@
-import java.util.*;
-
 class Main {
     public static void main(String[] args) {
-        int[] arr = {7, 2, 9, 4, 5};
+        String password = "Java@123";
 
-        Arrays.sort(arr);
+        boolean upper = false;
+        boolean lower = false;
+        boolean digit = false;
+        boolean special = false;
 
-        int n = arr.length;
-        double median;
-
-        if (n % 2 == 1) {
-            median = arr[n / 2];
-        } else {
-            median = ((double) arr[n / 2 - 1] + arr[n / 2]) / 2;
+        for (char c : password.toCharArray()) {
+            if (Character.isUpperCase(c)) upper = true;
+            else if (Character.isLowerCase(c)) lower = true;
+            else if (Character.isDigit(c)) digit = true;
+            else special = true;
         }
 
-        System.out.println(median);
+        if (password.length() >= 8 &&
+            upper && lower && digit && special) {
+            System.out.println("Strong password");
+        } else {
+            System.out.println("Needs improvement");
+        }
     }
 }
