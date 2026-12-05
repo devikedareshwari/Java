@@ -1,20 +1,4 @@
-import java.util.*;
+String name = "Rahul";
+int age = 20;
 
-class Main {
-    public static void main(String[] args) {
-        Map<String, Double> expenses = new LinkedHashMap<>();
-
-        expenses.put("Food", 250.0);
-        expenses.put("Travel", 100.0);
-        expenses.put("Books", 500.0);
-
-        double total = 0;
-
-        for (double amount : expenses.values()) {
-            total += amount;
-        }
-
-        System.out.println("Expenses: " + expenses);
-        System.out.println("Total: " + total);
-    }
-}
+System.out.printf("Name: %s, Age: %d%n", name, age);
