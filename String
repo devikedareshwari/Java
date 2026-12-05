@@ -2,14 +2,19 @@ import java.util.*;
 
 class Main {
     public static void main(String[] args) {
-        Map<String, Integer> stock = new HashMap<>();
+        Map<String, Double> expenses = new LinkedHashMap<>();
 
-        stock.put("Laptop", 10);
-        stock.put("Mouse", 25);
+        expenses.put("Food", 250.0);
+        expenses.put("Travel", 100.0);
+        expenses.put("Books", 500.0);
 
-        stock.merge("Laptop", -2, Integer::sum);
-        stock.merge("Keyboard", 5, Integer::sum);
+        double total = 0;
 
-        System.out.println(stock);
+        for (double amount : expenses.values()) {
+            total += amount;
+        }
+
+        System.out.println("Expenses: " + expenses);
+        System.out.println("Total: " + total);
     }
 }
