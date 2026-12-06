@@ -1,9 +1,4 @@
-Semaphore semaphore = new Semaphore(2);
-
-semaphore.acquire();
-
-try {
-    System.out.println("Using resource");
-} finally {
-    semaphore.release();
-}
+CompletableFuture<Integer> result =
+    CompletableFuture
+        .supplyAsync(() -> 10)
+        .thenApply(x -> x * 2);
