@@ -1,3 +1,11 @@
-UUID id = UUID.randomUUID();
+class VehicleFactory {
 
-System.out.println(id);
+    static Vehicle create(String type) {
+
+        if (type.equals("car")) {
+            return new Car();
+        }
+
+        return new Bike();
+    }
+}
