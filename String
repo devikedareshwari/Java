@@ -1,6 +1,4 @@
-class Engine {
-}
-
-class Car {
-    private Engine engine = new Engine();
+class Student implements Serializable {
+    String name;
+    int age;
 }
