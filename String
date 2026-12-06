@@ -1,4 +1,2 @@
-class Student implements Serializable {
-    String name;
-    int age;
-}
+Constructor<?>[] constructors =
+        Student.class.getDeclaredConstructors();
