@@ -1,11 +1,6 @@
-class VehicleFactory {
+class Engine {
+}
 
-    static Vehicle create(String type) {
-
-        if (type.equals("car")) {
-            return new Car();
-        }
-
-        return new Bike();
-    }
+class Car {
+    private Engine engine = new Engine();
 }
