@@ -2,26 +2,25 @@ import java.util.*;
 
 class Main {
     public static void main(String[] args) {
-        int[] heights = {2, 1, 5, 6, 2, 3};
+        int[] a = {1, 3};
+        int[] b = {2, 4};
 
-        Stack<Integer> stack = new Stack<>();
-        int maxArea = 0;
+        int[] merged = new int[a.length + b.length];
 
-        for (int i = 0; i <= heights.length; i++) {
-            int current = (i == heights.length) ? 0 : heights[i];
+        System.arraycopy(a, 0, merged, 0, a.length);
+        System.arraycopy(b, 0, merged, a.length, b.length);
 
-            while (!stack.isEmpty() &&
-                   heights[stack.peek()] > current) {
-                int height = heights[stack.pop()];
-                int width = stack.isEmpty()
-                    ? i : i - stack.peek() - 1;
+        Arrays.sort(merged);
 
-                maxArea = Math.max(maxArea, height * width);
-            }
+        int n = merged.length;
+        double median;
 
-            stack.push(i);
+        if (n % 2 == 0) {
+            median = ((double) merged[n / 2 - 1] + merged[n / 2]) / 2;
+        } else {
+            median = merged[n / 2];
         }
 
-        System.out.println(maxArea);
+        System.out.println(median);
     }
 }
