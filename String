@@ -1,6 +1,6 @@
 class Node {
     int data;
-    Node next;
+    Node prev, next;
 
     Node(int data) {
         this.data = data;
@@ -8,29 +8,22 @@ class Node {
 }
 
 class Main {
-    static boolean hasCycle(Node head) {
-        Node slow = head;
-        Node fast = head;
-
-        while (fast != null && fast.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
-
-            if (slow == fast) return true;
-        }
-
-        return false;
-    }
-
     public static void main(String[] args) {
-        Node a = new Node(1);
-        Node b = new Node(2);
-        Node c = new Node(3);
+        Node first = new Node(10);
+        Node second = new Node(20);
+        Node third = new Node(30);
 
-        a.next = b;
-        b.next = c;
-        c.next = b;
+        first.next = second;
+        second.prev = first;
 
-        System.out.println(hasCycle(a));
+        second.next = third;
+        third.prev = second;
+
+        Node current = first;
+
+        while (current != null) {
+            System.out.print(current.data + " ");
+            current = current.next;
+        }
     }
 }
