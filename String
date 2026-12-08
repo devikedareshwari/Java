@@ -1,36 +1,28 @@
-import java.util.*;
+class Node {
+    int data;
+    Node left, right;
+
+    Node(int data) {
+        this.data = data;
+    }
+}
 
 class Main {
-    static void quickSort(int[] a, int low, int high) {
-        if (low >= high) return;
+    static int height(Node root) {
+        if (root == null) return 0;
 
-        int pivot = a[high];
-        int i = low - 1;
-
-        for (int j = low; j < high; j++) {
-            if (a[j] < pivot) {
-                i++;
-                int temp = a[i];
-                a[i] = a[j];
-                a[j] = temp;
-            }
-        }
-
-        int temp = a[i + 1];
-        a[i + 1] = a[high];
-        a[high] = temp;
-
-        int p = i + 1;
-
-        quickSort(a, low, p - 1);
-        quickSort(a, p + 1, high);
+        return 1 + Math.max(
+            height(root.left),
+            height(root.right)
+        );
     }
 
     public static void main(String[] args) {
-        int[] arr = {9, 4, 7, 2, 8};
+        Node root = new Node(1);
+        root.left = new Node(2);
+        root.right = new Node(3);
+        root.left.left = new Node(4);
 
-        quickSort(arr, 0, arr.length - 1);
-
-        System.out.println(Arrays.toString(arr));
+        System.out.println(height(root));
     }
 }
