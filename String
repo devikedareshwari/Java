@@ -1,6 +1,6 @@
 class Node {
     int data;
-    Node left, right;
+    Node next;
 
     Node(int data) {
         this.data = data;
@@ -8,21 +8,29 @@ class Node {
 }
 
 class Main {
-    static int height(Node root) {
-        if (root == null) return 0;
+    static boolean hasCycle(Node head) {
+        Node slow = head;
+        Node fast = head;
 
-        return 1 + Math.max(
-            height(root.left),
-            height(root.right)
-        );
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+
+            if (slow == fast) return true;
+        }
+
+        return false;
     }
 
     public static void main(String[] args) {
-        Node root = new Node(1);
-        root.left = new Node(2);
-        root.right = new Node(3);
-        root.left.left = new Node(4);
+        Node a = new Node(1);
+        Node b = new Node(2);
+        Node c = new Node(3);
 
-        System.out.println(height(root));
+        a.next = b;
+        b.next = c;
+        c.next = b;
+
+        System.out.println(hasCycle(a));
     }
 }
