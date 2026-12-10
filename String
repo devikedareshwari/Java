@@ -1,4 +1,1 @@
-class Student implements Serializable {
-    String name;
-    int age;
-}
+uses PaymentService.class;
