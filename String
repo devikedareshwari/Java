@@ -1,10 +1,4 @@
-class Student implements Externalizable {
-
-    public void writeExternal(ObjectOutput out) {
-        // write data
-    }
-
-    public void readExternal(ObjectInput in) {
-        // read data
-    }
+class Student implements Serializable {
+    String name;
+    int age;
 }
