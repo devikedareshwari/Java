@@ -1,34 +1,16 @@
-import java.util.*;
-
-interface Observer {
-    void update(String message);
-}
-
-class User implements Observer {
-    public void update(String message) {
-        System.out.println(message);
-    }
-}
-
-class Channel {
-    List<Observer> users = new ArrayList<>();
-
-    void subscribe(Observer user) {
-        users.add(user);
-    }
-
-    void notifyUsers(String message) {
-        for (Observer user : users) {
-            user.update(message);
-        }
-    }
-}
+import java.util.concurrent.*;
 
 class Main {
     public static void main(String[] args) {
-        Channel channel = new Channel();
-        channel.subscribe(new User());
+        CopyOnWriteArrayList<String> list =
+            new CopyOnWriteArrayList<>();
 
-        channel.notifyUsers("New video uploaded!");
+        list.add("Java");
+        list.add("Python");
+        list.add("C++");
+
+        for (String language : list) {
+            System.out.println(language);
+        }
     }
 }
