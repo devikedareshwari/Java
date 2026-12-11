@@ -1,16 +1,11 @@
-import java.util.concurrent.*;
+import java.util.*;
 
 class Main {
     public static void main(String[] args) {
-        CopyOnWriteArrayList<String> list =
-            new CopyOnWriteArrayList<>();
+        Optional<String> name = Optional.empty();
 
-        list.add("Java");
-        list.add("Python");
-        list.add("C++");
+        String result = name.orElseGet(() -> "Guest");
 
-        for (String language : list) {
-            System.out.println(language);
-        }
+        System.out.println(result);
     }
 }
