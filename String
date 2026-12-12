@@ -1,10 +1,12 @@
+import java.util.*;
+
 class Main {
     public static void main(String[] args) {
-        String text = "ababcabcabababd";
-        String pattern = "ababd";
+        List<Integer> numbers =
+            Arrays.asList(10, 20, 30, 40);
 
-        int index = text.indexOf(pattern);
+        Spliterator<Integer> sp = numbers.spliterator();
 
-        System.out.println(index);
+        sp.forEachRemaining(System.out::println);
     }
 }
