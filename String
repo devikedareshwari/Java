@@ -1,35 +1,10 @@
 class Main {
     public static void main(String[] args) {
-        String s = "ADOBECODEBANC";
-        String t = "ABC";
+        String text = "ababcabcabababd";
+        String pattern = "ababd";
 
-        int[] count = new int[128];
+        int index = text.indexOf(pattern);
 
-        for (char c : t.toCharArray()) count[c]++;
-
-        int left = 0, start = 0, missing = t.length();
-        int minLength = Integer.MAX_VALUE;
-
-        for (int right = 0; right < s.length(); right++) {
-            char c = s.charAt(right);
-
-            if (count[c] > 0) missing--;
-            count[c]--;
-
-            while (missing == 0) {
-                if (right - left + 1 < minLength) {
-                    minLength = right - left + 1;
-                    start = left;
-                }
-
-                char first = s.charAt(left++);
-                count[first]++;
-
-                if (count[first] > 0) missing++;
-            }
-        }
-
-        System.out.println(minLength == Integer.MAX_VALUE
-                ? "" : s.substring(start, start + minLength));
+        System.out.println(index);
     }
 }
