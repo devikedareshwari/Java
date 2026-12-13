@@ -1,17 +1,12 @@
+import java.util.*;
+
 public class Main {
     public static void main(String[] args) {
-        int[] arr = {12, 25, 8, 40, 17};
-        int target = 20;
+        List<Integer> numbers =
+            new ArrayList<>(Arrays.asList(1, 2, 3, 4, 5));
 
-        int closest = arr[0];
+        Collections.rotate(numbers, 2);
 
-        for (int num : arr) {
-            if (Math.abs(num - target) <
-                Math.abs(closest - target)) {
-                closest = num;
-            }
-        }
-
-        System.out.println("Closest number: " + closest);
+        System.out.println(numbers);
     }
 }
