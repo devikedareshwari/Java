@@ -1,12 +1,25 @@
 import java.util.*;
 
-class Main {
+public class Main {
     public static void main(String[] args) {
-        List<Integer> numbers =
-            Arrays.asList(10, 20, 30, 40);
+        String str = "programming";
+        Map<Character, Integer> map = new HashMap<>();
 
-        Spliterator<Integer> sp = numbers.spliterator();
+        for (char ch : str.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
 
-        sp.forEachRemaining(System.out::println);
+        char result = ' ';
+        int max = 0;
+
+        for (char ch : map.keySet()) {
+            if (map.get(ch) > max) {
+                max = map.get(ch);
+                result = ch;
+            }
+        }
+
+        System.out.println("Most frequent: " + result);
+        System.out.println("Frequency: " + max);
     }
 }
