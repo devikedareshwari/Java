@@ -2,11 +2,23 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
-        List<Integer> numbers =
-            new ArrayList<>(Arrays.asList(1, 2, 3, 4, 5));
+        int[] arr = {2, 3, 2, 4, 3, 2, 5, 3};
 
-        Collections.rotate(numbers, 2);
+        Map<Integer, Integer> map = new HashMap<>();
 
-        System.out.println(numbers);
+        for (int n : arr) {
+            map.put(n, map.getOrDefault(n, 0) + 1);
+        }
+
+        List<Integer> values = new ArrayList<>(map.keySet());
+
+        values.sort((a, b) ->
+            Integer.compare(map.get(b), map.get(a)));
+
+        if (values.size() > 1) {
+            System.out.println("Second most frequent: " + values.get(1));
+        } else {
+            System.out.println("No second distinct element");
+        }
     }
 }
