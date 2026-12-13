@@ -1,12 +1,17 @@
-import java.util.*;
-
 public class Main {
     public static void main(String[] args) {
-        String[] words = {"Java", "Programming", "Code", "AI"};
+        int[] arr = {12, 25, 8, 40, 17};
+        int target = 20;
 
-        Arrays.sort(words,
-            (a, b) -> Integer.compare(a.length(), b.length()));
+        int closest = arr[0];
 
-        System.out.println(Arrays.toString(words));
+        for (int num : arr) {
+            if (Math.abs(num - target) <
+                Math.abs(closest - target)) {
+                closest = num;
+            }
+        }
+
+        System.out.println("Closest number: " + closest);
     }
 }
