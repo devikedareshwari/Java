@@ -1,22 +1,27 @@
 public class Main {
     public static void main(String[] args) {
-        int[] arr = {2, 5, 8, 12, 16, 23, 38, 45};
-        int target = 23;
+        int[] arr = {2, 4, 8, 16, 32, 64, 128};
+        int target = 32;
 
-        int step = (int) Math.sqrt(arr.length);
-        int start = 0;
-        int end = step;
+        int bound = 1;
 
-        while (start < arr.length &&
-               arr[Math.min(end, arr.length) - 1] < target) {
-            start = end;
-            end += step;
+        while (bound < arr.length && arr[bound] < target) {
+            bound *= 2;
         }
 
-        for (int i = start; i < Math.min(end, arr.length); i++) {
-            if (arr[i] == target) {
-                System.out.println("Found at index: " + i);
+        int left = bound / 2;
+        int right = Math.min(bound, arr.length - 1);
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+
+            if (arr[mid] == target) {
+                System.out.println("Found at index: " + mid);
                 return;
+            } else if (arr[mid] < target) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
             }
         }
 
