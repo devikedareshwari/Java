@@ -1,18 +1,25 @@
+import java.util.*;
+
 public class Main {
     public static void main(String[] args) {
-        int n = 84;
+        int[] arr = {4, 2, 2, 8, 3, 3, 1};
 
-        System.out.print("Prime factors: ");
+        int max = Arrays.stream(arr).max().getAsInt();
+        int[] count = new int[max + 1];
 
-        for (int i = 2; i <= n / i; i++) {
-            while (n % i == 0) {
-                System.out.print(i + " ");
-                n /= i;
+        for (int n : arr) {
+            count[n]++;
+        }
+
+        int index = 0;
+
+        for (int i = 0; i < count.length; i++) {
+            while (count[i] > 0) {
+                arr[index++] = i;
+                count[i]--;
             }
         }
 
-        if (n > 1) {
-            System.out.print(n);
-        }
+        System.out.println(Arrays.toString(arr));
     }
 }
