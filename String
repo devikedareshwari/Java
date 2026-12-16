@@ -1,21 +1,24 @@
 public class Main {
     public static void main(String[] args) {
-        int[] arr = {2, 3, 1, 1, 4};
+        int[] arr = {5, -3, 5};
 
-        int jumps = 0;
-        int currentEnd = 0;
-        int farthest = 0;
+        int total = 0;
+        int maxEnding = 0, maxSum = Integer.MIN_VALUE;
+        int minEnding = 0, minSum = Integer.MAX_VALUE;
 
-        for (int i = 0; i < arr.length - 1; i++) {
-            farthest = Math.max(farthest, i + arr[i]);
+        for (int n : arr) {
+            maxEnding = Math.max(n, maxEnding + n);
+            maxSum = Math.max(maxSum, maxEnding);
 
-            if (i == currentEnd) {
-                jumps++;
-                currentEnd = farthest;
-            }
+            minEnding = Math.min(n, minEnding + n);
+            minSum = Math.min(minSum, minEnding);
+
+            total += n;
         }
 
-        System.out.println("Minimum jumps: " +
-            (currentEnd >= arr.length - 1 ? jumps : -1));
+        int answer = (maxSum < 0) ? maxSum :
+                     Math.max(maxSum, total - minSum);
+
+        System.out.println("Maximum circular sum: " + answer);
     }
 }
