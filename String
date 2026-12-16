@@ -1,24 +1,28 @@
+import java.util.*;
+
 public class Main {
     public static void main(String[] args) {
-        int[] arr = {5, -3, 5};
+        int[] arrival = {900, 940, 950, 1100, 1500, 1800};
+        int[] departure = {910, 1200, 1120, 1130, 1900, 2000};
 
-        int total = 0;
-        int maxEnding = 0, maxSum = Integer.MIN_VALUE;
-        int minEnding = 0, minSum = Integer.MAX_VALUE;
+        Arrays.sort(arrival);
+        Arrays.sort(departure);
 
-        for (int n : arr) {
-            maxEnding = Math.max(n, maxEnding + n);
-            maxSum = Math.max(maxSum, maxEnding);
+        int platforms = 0;
+        int maximum = 0;
+        int i = 0, j = 0;
 
-            minEnding = Math.min(n, minEnding + n);
-            minSum = Math.min(minSum, minEnding);
-
-            total += n;
+        while (i < arrival.length) {
+            if (arrival[i] <= departure[j]) {
+                platforms++;
+                maximum = Math.max(maximum, platforms);
+                i++;
+            } else {
+                platforms--;
+                j++;
+            }
         }
 
-        int answer = (maxSum < 0) ? maxSum :
-                     Math.max(maxSum, total - minSum);
-
-        System.out.println("Maximum circular sum: " + answer);
+        System.out.println("Minimum platforms: " + maximum);
     }
 }
