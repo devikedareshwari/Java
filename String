@@ -1,26 +1,19 @@
+import java.io.*;
+import java.util.zip.*;
+
 public class Main {
-    public static void main(String[] args) {
-        String a = "ABABC";
-        String b = "BABCA";
+    public static void main(String[] args) throws IOException {
+        try (ZipOutputStream zip =
+                 new ZipOutputStream(new FileOutputStream("sample.zip"))) {
 
-        int[][] dp = new int[a.length() + 1][b.length() + 1];
-        int maximum = 0;
-        String answer = "";
+            zip.putNextEntry(new ZipEntry("message.txt"));
 
-        for (int i = 1; i <= a.length(); i++) {
-            for (int j = 1; j <= b.length(); j++) {
-                if (a.charAt(i - 1) == b.charAt(j - 1)) {
-                    dp[i][j] = dp[i - 1][j - 1] + 1;
+            String message = "Welcome to Java programming!";
+            zip.write(message.getBytes());
 
-                    if (dp[i][j] > maximum) {
-                        maximum = dp[i][j];
-                        answer = a.substring(i - maximum, i);
-                    }
-                }
-            }
+            zip.closeEntry();
         }
 
-        System.out.println("Longest substring: " + answer);
-        System.out.println("Length: " + maximum);
+        System.out.println("ZIP file created successfully");
     }
 }
