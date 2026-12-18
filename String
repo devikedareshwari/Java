@@ -1,20 +1,9 @@
-import java.util.*;
+import java.util.UUID;
 
 class Main {
     public static void main(String[] args) {
-        BitSet a = new BitSet();
-        BitSet b = new BitSet();
+        UUID id = UUID.randomUUID();
 
-        a.set(1);
-        a.set(2);
-        a.set(4);
-
-        b.set(2);
-        b.set(3);
-        b.set(4);
-
-        a.and(b);
-
-        System.out.println(a);
+        System.out.println(id);
     }
 }
