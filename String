@@ -1,24 +1,25 @@
-import java.util.*;
-
 class Main {
     public static void main(String[] args) {
-        int[] arr = {10, 9, 2, 5, 3, 7, 101, 18};
+        int[] arr = {2, 2, 1, 2, 3, 2, 2};
 
-        int[] dp = new int[arr.length];
-        Arrays.fill(dp, 1);
+        int candidate = 0, count = 0;
 
-        int answer = 1;
-
-        for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < i; j++) {
-                if (arr[j] < arr[i]) {
-                    dp[i] = Math.max(dp[i], dp[j] + 1);
-                }
+        for (int n : arr) {
+            if (count == 0) {
+                candidate = n;
             }
 
-            answer = Math.max(answer, dp[i]);
+            count += (n == candidate) ? 1 : -1;
+        }
+        count = 0;
+        for (int n : arr) {
+            if (n == candidate) count++;
         }
 
-        System.out.println(answer);
+        if (count > arr.length / 2) {
+            System.out.println(candidate);
+        } else {
+            System.out.println("No majority element");
+        }
     }
-}LISL
+}
