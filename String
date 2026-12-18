@@ -1,13 +1,24 @@
-import java.util.concurrent.*;
+import java.util.*;
 
 class Main {
     public static void main(String[] args) {
-        ScheduledExecutorService service =
-            Executors.newSingleThreadScheduledExecutor();
+        int[] arr = {10, 9, 2, 5, 3, 7, 101, 18};
 
-        service.schedule(() -> {
-            System.out.println("Task executed");
-            service.shutdown();
-        }, 2, TimeUnit.SECONDS);
+        int[] dp = new int[arr.length];
+        Arrays.fill(dp, 1);
+
+        int answer = 1;
+
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < i; j++) {
+                if (arr[j] < arr[i]) {
+                    dp[i] = Math.max(dp[i], dp[j] + 1);
+                }
+            }
+
+            answer = Math.max(answer, dp[i]);
+        }
+
+        System.out.println(answer);
     }
-}
+}LISL
