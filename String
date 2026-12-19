@@ -1,3 +1,4 @@
-Path path = Path.of("data.txt");
+ResourceBundle bundle =
+    ResourceBundle.getBundle("messages");
 
-System.out.println(path.toAbsolutePath());
+System.out.println(bundle.getString("hello"));
