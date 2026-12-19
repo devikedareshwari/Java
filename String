@@ -1,25 +1,5 @@
-class Main {
-    public static void main(String[] args) {
-        int[] arr = {2, 2, 1, 2, 3, 2, 2};
+Path path = Path.of("data.txt");
 
-        int candidate = 0, count = 0;
-
-        for (int n : arr) {
-            if (count == 0) {
-                candidate = n;
-            }
-
-            count += (n == candidate) ? 1 : -1;
-        }
-        count = 0;
-        for (int n : arr) {
-            if (n == candidate) count++;
-        }
-
-        if (count > arr.length / 2) {
-            System.out.println(candidate);
-        } else {
-            System.out.println("No majority element");
-        }
-    }
+if (Files.exists(path)) {
+    System.out.println("File exists");
 }
