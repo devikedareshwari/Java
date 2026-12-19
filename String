@@ -1,5 +1,3 @@
-String data = Files.readString(
-    Path.of("data.txt")
-);
+Path path = Path.of("data.txt");
 
-System.out.println(data);
+System.out.println(path.toAbsolutePath());
