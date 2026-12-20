@@ -1,11 +1,13 @@
-import java.util.*;
+import java.util.concurrent.*;
 
 class Main {
     public static void main(String[] args) {
-        Optional<String> name = Optional.empty();
+        ScheduledExecutorService service =
+            Executors.newSingleThreadScheduledExecutor();
 
-        String result = name.orElseGet(() -> "Guest");
-
-        System.out.println(result);
+        service.schedule(() -> {
+            System.out.println("Task executed");
+            service.shutdown();
+        }, 2, TimeUnit.SECONDS);
     }
 }
