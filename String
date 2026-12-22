@@ -1,20 +1,24 @@
-import java.util.*;
-
 class Main {
     public static void main(String[] args) {
-        Map<String, Integer> cart = new LinkedHashMap<>();
-
-        cart.put("Book", 200);
-        cart.put("Pen", 20);
-        cart.put("Bag", 500);
+        int[] marks = {85, 90, 78, 92, 88};
 
         int total = 0;
 
-        for (int price : cart.values()) {
-            total += price;
+        for (int mark : marks) {
+            total += mark;
         }
 
-        System.out.println("Items: " + cart);
+        double average = total / (double) marks.length;
+
+        String grade;
+
+        if (average >= 90) grade = "A";
+        else if (average >= 75) grade = "B";
+        else if (average >= 60) grade = "C";
+        else grade = "Needs improvement";
+
         System.out.println("Total: " + total);
+        System.out.println("Average: " + average);
+        System.out.println("Grade: " + grade);
     }
 }
