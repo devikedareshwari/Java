@@ -2,16 +2,10 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
-        Map<String, List<String>> students = new HashMap<>();
+        int[] arr = new int[10];
 
-        students.computeIfAbsent("Java", k -> new ArrayList<>())
-                .add("Rahul");
+        Arrays.setAll(arr, i -> (i + 1) * (i + 1));
 
-        students.computeIfAbsent("Python", k -> new ArrayList<>())
-                .add("Anu");
-
-        students.get("Java").add("Kiran");
-
-        System.out.println(students);
+        System.out.println(Arrays.toString(arr));
     }
 }
