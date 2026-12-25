@@ -1,18 +1,16 @@
 public class Main {
     public static void main(String[] args) {
-        long base = 2;
-        int exponent = 10;
-        long result = 1;
+        int n = 5;
+        long[] dp = new long[n + 1];
 
-        while (exponent > 0) {
-            if (exponent % 2 == 1) {
-                result *= base;
+        dp[0] = 1;
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = 0; j < i; j++) {
+                dp[i] += dp[j] * dp[i - 1 - j];
             }
-
-            base *= base;
-            exponent /= 2;
         }
 
-        System.out.println("Result: " + result);
+        System.out.println("Catalan number: " + dp[n]);
     }
 }
