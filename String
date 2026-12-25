@@ -1,18 +1,18 @@
 public class Main {
     public static void main(String[] args) {
-        int n = 153;
-        int temp = n;
-        int digits = String.valueOf(n).length();
-        int sum = 0;
+        long base = 2;
+        int exponent = 10;
+        long result = 1;
 
-        while (temp > 0) {
-            int digit = temp % 10;
-            sum += (int) Math.pow(digit, digits);
-            temp /= 10;
+        while (exponent > 0) {
+            if (exponent % 2 == 1) {
+                result *= base;
+            }
+
+            base *= base;
+            exponent /= 2;
         }
 
-        System.out.println(
-            sum == n ? "Armstrong number" : "Not an Armstrong number"
-        );
+        System.out.println("Result: " + result);
     }
 }
