@@ -1,16 +1,18 @@
 public class Main {
     public static void main(String[] args) {
-        int n = 5;
-        long[] dp = new long[n + 1];
+        int n = 9875;
 
-        dp[0] = 1;
+        while (n >= 10) {
+            int sum = 0;
 
-        for (int i = 1; i <= n; i++) {
-            for (int j = 0; j < i; j++) {
-                dp[i] += dp[j] * dp[i - 1 - j];
+            while (n > 0) {
+                sum += n % 10;
+                n /= 10;
             }
+
+            n = sum;
         }
 
-        System.out.println("Catalan number: " + dp[n]);
+        System.out.println("Digital root: " + n);
     }
 }
