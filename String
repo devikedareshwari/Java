@@ -1,37 +1,39 @@
 public class Main {
-    static int[] parent = new int[6];
+    static int[] tree = new int[20];
 
-    static void initialize() {
-        for (int i = 0; i < 6; i++) {
-            parent[i] = i;
+    static void build(int[] arr, int node, int start, int end) {
+        if (start == end) {
+            tree[node] = arr[start];
+            return;
         }
+
+        int mid = (start + end) / 2;
+
+        build(arr, node * 2, start, mid);
+        build(arr, node * 2 + 1, mid + 1, end);
+
+        tree[node] = tree[node * 2] + tree[node * 2 + 1];
     }
 
-    static int find(int x) {
-        if (parent[x] != x) {
-            parent[x] = find(parent[x]);
+    static int query(int node, int start, int end,
+                     int left, int right) {
+        if (right < start || end < left) return 0;
+
+        if (left <= start && end <= right) {
+            return tree[node];
         }
 
-        return parent[x];
-    }
+        int mid = (start + end) / 2;
 
-    static void union(int a, int b) {
-        int rootA = find(a);
-        int rootB = find(b);
-
-        if (rootA != rootB) {
-            parent[rootA] = rootB;
-        }
+        return query(node * 2, start, mid, left, right)
+             + query(node * 2 + 1, mid + 1, end, left, right);
     }
 
     public static void main(String[] args) {
-        initialize();
+        int[] arr = {2, 4, 6, 8};
 
-        union(1, 2);
-        union(2, 3);
-        union(4, 5);
+        build(arr, 1, 0, arr.length - 1);
 
-        System.out.println(find(1) == find(3));
-        System.out.println(find(1) == find(5));
+        System.out.println(query(1, 0, 3, 1, 3));
     }
 }
