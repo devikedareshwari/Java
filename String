@@ -1,56 +1,16 @@
+import java.util.*;
+
 public class Main {
-    static class Deque {
-        int[] arr = new int[5];
-        int front = -1, rear = -1;
-        int size = 5;
-
-        void insertRear(int value) {
-            if ((rear + 1) % size == front) {
-                System.out.println("Deque full");
-                return;
-            }
-
-            if (front == -1) front = 0;
-
-            rear = (rear + 1) % size;
-            arr[rear] = value;
-        }
-
-        void insertFront(int value) {
-            if ((rear + 1) % size == front) {
-                System.out.println("Deque full");
-                return;
-            }
-
-            if (front == -1) {
-                front = rear = 0;
-            } else {
-                front = (front - 1 + size) % size;
-            }
-
-            arr[front] = value;
-        }
-
-        void display() {
-            if (front == -1) return;
-
-            int i = front;
-
-            while (true) {
-                System.out.print(arr[i] + " ");
-                if (i == rear) break;
-                i = (i + 1) % size;
-            }
-        }
-    }
-
     public static void main(String[] args) {
-        Deque d = new Deque();
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 
-        d.insertRear(10);
-        d.insertRear(20);
-        d.insertFront(5);
+        minHeap.add(40);
+        minHeap.add(10);
+        minHeap.add(30);
+        minHeap.add(5);
 
-        d.display();
+        while (!minHeap.isEmpty()) {
+            System.out.print(minHeap.poll() + " ");
+        }
     }
 }
