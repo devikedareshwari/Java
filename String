@@ -1,26 +1,12 @@
-import java.nio.file.*;
-import static java.nio.file.StandardWatchEventKinds.*;
+import java.util.*;
 
 public class Main {
-    public static void main(String[] args) throws Exception {
-        Path folder = Paths.get(".");
+    public static void main(String[] args) {
+        Locale locale = Locale.FRENCH;
 
-        WatchService watcher =
-            FileSystems.getDefault().newWatchService();
+        ResourceBundle bundle =
+            ResourceBundle.getBundle("Messages", locale);
 
-        folder.register(watcher, ENTRY_CREATE, ENTRY_DELETE);
-
-        System.out.println("Watching folder...");
-
-        WatchKey key = watcher.take();
-
-        for (WatchEvent<?> event : key.pollEvents()) {
-            System.out.println(
-                event.kind() + ": " + event.context()
-            );
-        }
-
-        key.reset();
-        watcher.close();
+        System.out.println(bundle.getString("greeting"));
     }
 }
