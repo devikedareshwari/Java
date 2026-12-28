@@ -1,13 +1,21 @@
-import java.util.logging.*;
-
 public class Main {
+    static ThreadLocal<Integer> number =
+        ThreadLocal.withInitial(() -> 0);
+
     public static void main(String[] args) {
-        Logger logger = Logger.getLogger("MyApplication");
+        Runnable task = () -> {
+            number.set((int) (Math.random() * 100));
 
-        logger.setLevel(Level.ALL);
+            System.out.println(
+                Thread.currentThread().getName()
+                + ": " + number.get()
+            );
+        };
 
-        logger.info("Application started");
-        logger.warning("Low storage space");
-        logger.severe("Application error");
+        Thread t1 = new Thread(task);
+        Thread t2 = new Thread(task);
+
+        t1.start();
+        t2.start();
     }
 }
