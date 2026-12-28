@@ -1,12 +1,13 @@
-import java.util.*;
+import java.util.logging.*;
 
 public class Main {
     public static void main(String[] args) {
-        Locale locale = Locale.FRENCH;
+        Logger logger = Logger.getLogger("MyApplication");
 
-        ResourceBundle bundle =
-            ResourceBundle.getBundle("Messages", locale);
+        logger.setLevel(Level.ALL);
 
-        System.out.println(bundle.getString("greeting"));
+        logger.info("Application started");
+        logger.warning("Low storage space");
+        logger.severe("Application error");
     }
 }
