@@ -1,21 +1,19 @@
+import java.util.*;
+
 public class Main {
-    static ThreadLocal<Integer> number =
-        ThreadLocal.withInitial(() -> 0);
+    interface Greeting {
+        void sayHello();
+    }
+
+    static class EnglishGreeting implements Greeting {
+        public void sayHello() {
+            System.out.println("Hello!");
+        }
+    }
 
     public static void main(String[] args) {
-        Runnable task = () -> {
-            number.set((int) (Math.random() * 100));
+        Greeting greeting = new EnglishGreeting();
 
-            System.out.println(
-                Thread.currentThread().getName()
-                + ": " + number.get()
-            );
-        };
-
-        Thread t1 = new Thread(task);
-        Thread t2 = new Thread(task);
-
-        t1.start();
-        t2.start();
+        greeting.sayHello();
     }
 }
