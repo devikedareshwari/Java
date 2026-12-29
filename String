@@ -1,19 +1,15 @@
-import java.util.*;
+import java.time.LocalDate;
+import java.time.Period;
 
 public class Main {
-    interface Greeting {
-        void sayHello();
-    }
-
-    static class EnglishGreeting implements Greeting {
-        public void sayHello() {
-            System.out.println("Hello!");
-        }
-    }
-
     public static void main(String[] args) {
-        Greeting greeting = new EnglishGreeting();
+        LocalDate start = LocalDate.of(2024, 1, 10);
+        LocalDate end = LocalDate.of(2026, 12, 13);
 
-        greeting.sayHello();
+        Period difference = Period.between(start, end);
+
+        System.out.println("Years: " + difference.getYears());
+        System.out.println("Months: " + difference.getMonths());
+        System.out.println("Days: " + difference.getDays());
     }
 }
