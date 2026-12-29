@@ -1,12 +1,20 @@
-import java.util.zip.CRC32;
+import java.security.MessageDigest;
 
 public class Main {
-    public static void main(String[] args) {
-        String data = "Java programming";
+    public static void main(String[] args) throws Exception {
+        String text = "Hello Java";
 
-        CRC32 crc = new CRC32();
-        crc.update(data.getBytes());
+        MessageDigest md =
+            MessageDigest.getInstance("SHA-256");
 
-        System.out.println("Checksum: " + crc.getValue());
+        byte[] hash = md.digest(text.getBytes());
+
+        StringBuilder result = new StringBuilder();
+
+        for (byte b : hash) {
+            result.append(String.format("%02x", b));
+        }
+
+        System.out.println("SHA-256: " + result);
     }
 }
