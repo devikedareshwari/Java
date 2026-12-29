@@ -1,20 +1,19 @@
-import java.security.MessageDigest;
+import java.io.*;
+import java.util.zip.*;
 
 public class Main {
-    public static void main(String[] args) throws Exception {
-        String text = "Hello Java";
+    public static void main(String[] args) throws IOException {
+        try (ZipOutputStream zip =
+                 new ZipOutputStream(new FileOutputStream("sample.zip"))) {
 
-        MessageDigest md =
-            MessageDigest.getInstance("SHA-256");
+            zip.putNextEntry(new ZipEntry("message.txt"));
 
-        byte[] hash = md.digest(text.getBytes());
+            String message = "Welcome to Java programming!";
+            zip.write(message.getBytes());
 
-        StringBuilder result = new StringBuilder();
-
-        for (byte b : hash) {
-            result.append(String.format("%02x", b));
+            zip.closeEntry();
         }
 
-        System.out.println("SHA-256: " + result);
+        System.out.println("ZIP file created successfully");
     }
 }
