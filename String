@@ -1,13 +1,12 @@
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
+import java.util.zip.CRC32;
 
 public class Main {
     public static void main(String[] args) {
-        LocalDate date = LocalDate.now();
+        String data = "Java programming";
 
-        DateTimeFormatter formatter =
-            DateTimeFormatter.ofPattern("dd-MM-yyyy");
+        CRC32 crc = new CRC32();
+        crc.update(data.getBytes());
 
-        System.out.println(date.format(formatter));
+        System.out.println("Checksum: " + crc.getValue());
     }
 }
