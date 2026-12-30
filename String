@@ -1,19 +1,11 @@
-import java.io.*;
-import java.util.zip.*;
+class Teacher {
+}
 
-public class Main {
-    public static void main(String[] args) throws IOException {
-        try (ZipOutputStream zip =
-                 new ZipOutputStream(new FileOutputStream("sample.zip"))) {
+class Department {
 
-            zip.putNextEntry(new ZipEntry("message.txt"));
+    Teacher teacher;
 
-            String message = "Welcome to Java programming!";
-            zip.write(message.getBytes());
-
-            zip.closeEntry();
-        }
-
-        System.out.println("ZIP file created successfully");
+    Department(Teacher teacher) {
+        this.teacher = teacher;
     }
 }
