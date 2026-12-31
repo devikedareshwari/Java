@@ -1,10 +1,16 @@
-interface PaymentStrategy {
-    void pay();
-}
+import java.util.*;
 
-class UpiPayment implements PaymentStrategy {
+class Main {
+    public static void main(String[] args) {
+        String[] words = {"apple", "banana", "apple", "orange", "banana"};
 
-    public void pay() {
-        System.out.println("UPI payment");
+        Map<String, Integer> map = new HashMap<>();
+
+        for (String word : words) {
+            map.computeIfAbsent(word, k -> 0);
+            map.put(word, map.get(word) + 1);
+        }
+
+        System.out.println(map);
     }
 }
