@@ -2,19 +2,13 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
-        BitSet a = new BitSet();
-        BitSet b = new BitSet();
+        StringJoiner joiner =
+            new StringJoiner(" | ", "[", "]");
 
-        a.set(1);
-        a.set(3);
-        a.set(5);
+        joiner.add("Java");
+        joiner.add("Python");
+        joiner.add("C++");
 
-        b.set(3);
-        b.set(4);
-        b.set(5);
-
-        a.and(b);
-
-        System.out.println(a);
+        System.out.println(joiner);
     }
 }
