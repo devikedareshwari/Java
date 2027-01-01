@@ -1,14 +1,25 @@
-import java.util.*;
+import java.util.concurrent.atomic.LongAdder;
 
 public class Main {
-    public static void main(String[] args) {
-        StringJoiner joiner =
-            new StringJoiner(" | ", "[", "]");
+    public static void main(String[] args) throws Exception {
+        LongAdder counter = new LongAdder();
 
-        joiner.add("Java");
-        joiner.add("Python");
-        joiner.add("C++");
+        Thread[] threads = new Thread[5];
 
-        System.out.println(joiner);
+        for (int i = 0; i < 5; i++) {
+            threads[i] = new Thread(() -> {
+                for (int j = 0; j < 1000; j++) {
+                    counter.increment();
+                }
+            });
+
+            threads[i].start();
+        }
+
+        for (Thread t : threads) {
+            t.join();
+        }
+
+        System.out.println("Total: " + counter.sum());
     }
 }
