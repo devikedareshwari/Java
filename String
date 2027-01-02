@@ -1,30 +1,24 @@
 public class Main {
     public static void main(String[] args) {
-        int[] arr = {3, 4, -1, 1};
+        int[] height = {1, 8, 6, 2, 5, 4, 8, 3, 7};
 
-        int n = arr.length;
+        int left = 0;
+        int right = height.length - 1;
+        int maximum = 0;
 
-        for (int i = 0; i < n; i++) {
-            while (arr[i] >= 1 && arr[i] <= n
-                    && arr[arr[i] - 1] != arr[i]) {
+        while (left < right) {
+            int area = Math.min(height[left], height[right])
+                       * (right - left);
 
-                int correct = arr[i] - 1;
+            maximum = Math.max(maximum, area);
 
-                int temp = arr[i];
-                arr[i] = arr[correct];
-                arr[correct] = temp;
+            if (height[left] < height[right]) {
+                left++;
+            } else {
+                right--;
             }
         }
 
-        int answer = n + 1;
-
-        for (int i = 0; i < n; i++) {
-            if (arr[i] != i + 1) {
-                answer = i + 1;
-                break;
-            }
-        }
-
-        System.out.println("Missing positive: " + answer);
+        System.out.println("Maximum area: " + maximum);
     }
 }
