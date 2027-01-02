@@ -1,24 +1,25 @@
+import java.util.*;
+
 public class Main {
     public static void main(String[] args) {
-        int[] height = {1, 8, 6, 2, 5, 4, 8, 3, 7};
+        String s = "abcabcbb";
+
+        Map<Character, Integer> map = new HashMap<>();
 
         int left = 0;
-        int right = height.length - 1;
         int maximum = 0;
 
-        while (left < right) {
-            int area = Math.min(height[left], height[right])
-                       * (right - left);
+        for (int right = 0; right < s.length(); right++) {
+            char ch = s.charAt(right);
 
-            maximum = Math.max(maximum, area);
-
-            if (height[left] < height[right]) {
-                left++;
-            } else {
-                right--;
+            if (map.containsKey(ch)) {
+                left = Math.max(left, map.get(ch) + 1);
             }
+
+            map.put(ch, right);
+            maximum = Math.max(maximum, right - left + 1);
         }
 
-        System.out.println("Maximum area: " + maximum);
+        System.out.println("Maximum length: " + maximum);
     }
 }
